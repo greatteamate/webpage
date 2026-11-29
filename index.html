@@ -774,7 +774,7 @@ const _v = new THREE.Vector3();
 
 /* ═══ Blender 椅子替換區(USE_GLB = false / true → 顯示內建椅)═══ */
 const USE_GLB   = true;
-const MODEL_URL = 'chair.glb';
+const MODEL_URL = 'v1.glb';
 const TARGET_H  = 2.3;
 
 const gltfLoader = new GLTFLoader();
@@ -788,7 +788,7 @@ if (USE_GLB){
     let hasMesh = false;
     if (model) model.traverse(o=>{ if(o.isMesh) hasMesh = true; });
     if (!model || !hasMesh){
-      console.warn('✘ chair.glb 內沒有任何網格,沿用程序生成椅');
+      console.warn('✘ v1.glb 內沒有任何網格,沿用程序生成椅');
       return;
     }
     model.traverse(o=>{ if(o.isMesh){ o.castShadow = true; o.receiveShadow = true; } });
@@ -804,9 +804,9 @@ if (USE_GLB){
     chairRig.remove(chair);
     chairRig.add(underGlow, thrustSpr, chairGlow);
     chairRig.add(model);
-    console.log('✔ chair.glb 已載入並替換程序椅');
+    console.log('✔ v1.glb 已載入並替換程序椅');
   }, undefined, err=>{
-    console.warn('✘ chair.glb 載入失敗,沿用程序生成椅:', err);
+    console.warn('✘ v1.glb 載入失敗,沿用程序生成椅:', err);
   });
 }else{
   console.log('程序椅模式:USE_GLB = false,顯示內建太空椅');
